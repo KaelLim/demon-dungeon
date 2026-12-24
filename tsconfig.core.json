@@ -1,0 +1,10 @@
+{
+  // 核心專用檢查：不提供 DOM 與 Node 型別，核心一旦用到 window、console、process 就會編譯失敗。
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/core"],
+  "exclude": ["src/core/**/*.test.ts"]
+}

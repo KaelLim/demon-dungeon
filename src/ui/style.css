@@ -1,0 +1,81 @@
+/* 介面樣式。字級隨視窗縮放，元件尺寸一律用 em。 */
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: #f1ecf7;
+  font: 500 clamp(12px, 2vmin, 20px) / 1.4 system-ui, 'PingFang TC', 'Noto Sans TC', sans-serif;
+}
+#ui [hidden] { display: none; }
+#ui h1, #ui h2, #ui p { margin: 0; }
+#ui .icon { width: 1.8em; height: 1.8em; vertical-align: middle; }
+#ui .icon.large { width: 4em; height: 4em; }
+
+.bar { position: relative; overflow: hidden; background: #0e0a14cc; }
+.bar .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); }
+
+.hud { position: absolute; inset: 0; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+.xp-bar { height: 1.1em; border-bottom: 1px solid #000; }
+.xp-bar .fill { background: #4aa3e0; }
+.hud .level { position: absolute; top: 0; right: 0.6em; font-size: 0.8em; line-height: 1.4; }
+.top-left { position: absolute; top: 1.7em; left: 0.6em; }
+.top-center { position: absolute; top: 1.4em; left: 50%; transform: translateX(-50%); text-align: center; }
+.top-right { position: absolute; top: 1.7em; right: 0.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.time { font-size: 1.8em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hp-bar { width: 14.6em; height: 1.4em; border-radius: 3px; }
+.hp-bar .fill { background: #b8383c; }
+.hp-text { position: relative; text-align: center; font-size: 0.9em; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.slot-row { display: flex; gap: 0.2em; margin-top: 0.3em; }
+.slot { position: relative; width: 2.2em; height: 2.2em; display: grid; place-items: center; background: #0e0a14b0; border: 1px solid #5a4d70; border-radius: 3px; }
+.slot.empty { opacity: 0.35; }
+.slot-level { position: absolute; right: 0.15em; bottom: -0.1em; font-size: 0.75em; font-weight: 700; }
+.boss-bar { width: min(40vw, 32em); height: 0.8em; border-radius: 3px; }
+.boss-bar .fill { background: #c03fd0; }
+.toasts { position: absolute; left: 0.6em; bottom: 1em; display: grid; gap: 0.3em; justify-items: start; }
+.toast { padding: 0.3em 0.8em; background: #0e0a14d9; border-radius: 3px; }
+.toast.evolution { outline: 2px solid #ffd34d; }
+
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+  gap: 1em; padding: 1.5em; box-sizing: border-box; overflow: auto; pointer-events: auto; background: #0b0811d0;
+}
+.screen.title { background: #14101c; }
+.screen h1 { font-size: 2.4em; line-height: 1.2; }
+.screen h2 { font-size: 1.2em; font-weight: 500; }
+.note { font-size: 0.9em; color: #bdb2cc; }
+.badge { color: #ffd34d; font-weight: 700; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6em; }
+.actions.column { flex-direction: column; align-items: stretch; }
+
+#ui button { font: inherit; color: inherit; cursor: pointer; background: #2a2239; border: 2px solid #56486f; border-radius: 5px; }
+#ui button:hover { background: #372d4b; }
+#ui button:focus-visible, #ui button:focus { outline: 3px solid #ffd34d; outline-offset: 2px; }
+#ui button:disabled { opacity: 0.4; cursor: default; }
+#ui button[aria-pressed='true'] { background: #5b478a; border-color: #a58be0; }
+.btn { padding: 0.5em 1.2em; }
+.card { position: relative; width: 15em; min-height: 15em; padding: 1em; display: flex; flex-direction: column; align-items: center; gap: 0.4em; }
+.card strong { font-size: 1.15em; }
+.card .key { position: absolute; top: 0.4em; left: 0.7em; color: #bdb2cc; }
+.details { margin: 0; padding: 0; list-style: none; color: #a9d8f0; font-size: 0.9em; }
+.banishing .card:not(:disabled) { border-color: #d64550; }
+
+/* 逐格檢查或顯示 hitbox 時的暫停畫面：不遮場景，按鈕移到底部。 */
+.screen.inspect { justify-content: flex-end; background: none; pointer-events: none; }
+.screen.inspect h1 { display: none; }
+.screen.inspect .actions { flex-direction: row; pointer-events: auto; }
+
+.columns { display: flex; flex-wrap: wrap; gap: 2.5em; justify-content: center; align-items: start; }
+.summary { display: grid; grid-template-columns: auto auto; gap: 0.3em 1.5em; margin: 0; }
+.summary dt { color: #bdb2cc; }
+.summary dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.result table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.result th { font-weight: 500; color: #bdb2cc; }
+.result th, .result td { padding: 0.15em 0.8em; text-align: right; }
+.result th:first-child, .result td:first-child { text-align: left; }
+.result.victory h1 { color: #ffd34d; }
+.result.defeat h1 { color: #e2504c; }
+
+.fatal { position: fixed; inset: 0; display: grid; place-items: center; color: #f1ecf7; font: 1.1rem system-ui, sans-serif; }
+.debug-pane { position: fixed; top: 6rem; right: 0.5rem; width: 300px; max-height: calc(100vh - 6.5rem); overflow: auto; z-index: 10; }
