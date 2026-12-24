@@ -116,7 +116,7 @@ pnpm sim --check removal
 
 ## 在這台機器上
 
-- **版本控制。** 專案是 git 倉庫，遠端 `origin` 是 GitHub 上的私有倉庫 `KaelLim/demon-dungeon`。只有使用者要求時才提交或推送。大幅修改前先用 `git status` 確認工作目錄是乾淨的，改壞了才還原得回來。
+- **版本控制。** 專案是 git 倉庫，遠端 `origin` 是 GitHub 上的公開倉庫 `KaelLim/demon-dungeon`，推上去的內容任何人都看得到，不要提交密鑰、個人資料或其他專案的資訊。只有使用者要求時才提交或推送。大幅修改前先用 `git status` 確認工作目錄是乾淨的，改壞了才還原得回來。
 - **推送固定用 `KaelLim` 帳號。** 這台機器的 `gh` 同時登入了另一個帳號。這個倉庫的 `.git/config` 設了專用的 credential helper，不論 `gh` 目前啟用哪個帳號，`git push`、`git pull` 都用 `KaelLim`，不要移除這個設定。`gh` 指令本身（例如 `gh pr create`）仍然看啟用中的帳號，執行前先用 `gh auth status` 確認。
 - **不可關閉別人的行程。** 同時有其他專案的開發伺服器在跑。不可用 `pkill`、`killall`，也不可清掉佔用某個埠的行程。只關閉自己啟動且記下 PID 的行程。
 - **Vite 8 同一個專案的 `vite dev` 與 `vite preview` 各只允許一個，換埠也不行。** 已經有人開著就直接用它的網址，或另開時加 `--bypass-lock`，例如 `pnpm dev --port <沒人用的埠> --strictPort --bypass-lock`。
